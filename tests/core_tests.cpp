@@ -7,6 +7,7 @@
 #include "bus/bus.hpp"
 #include "cartridge/cartridge.hpp"
 #include "console/console.hpp"
+#include "video/ntsc_palette.hpp"
 
 namespace
 {
@@ -89,6 +90,16 @@ TEST_CASE("TIA collision reads drive only the upper data bus bits")
     ramboforge::TIA tia(ramboforge::MachineProfile::Atari2600Ntsc(1), left, right);
     const auto value = tia.Read(0);
     CHECK(value.drivenMask == 0xC0);
+}
+
+TEST_CASE("NTSC palette follows TIA hue order and aliases odd color codes")
+{
+    const auto palette = ramboforge::BuildNtscPalette();
+    CHECK(palette[0xD2] == palette[0xD3]);
+    CHECK(palette[0x0C] == 0xFFDCDCDCU);
+    CHECK(palette[0xA4] == 0xFF386890U);
+    CHECK(palette[0xD2] == 0xFF345C1CU);
+    CHECK(palette[0xD6] == 0xFF6C9850U);
 }
 
 TEST_CASE("classic cartridge hotspots select banks on reads and writes")

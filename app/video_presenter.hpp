@@ -21,7 +21,6 @@ public:
     bool HasFrame() const;
 
 private:
-    static std::array<std::uint32_t, 256> BuildPalette();
     SDL_Renderer* m_renderer;
     SDL_Texture* m_texture{nullptr};
     std::uint16_t m_height{0};

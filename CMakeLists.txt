@@ -25,6 +25,7 @@ add_library(RamboForgeCore
     core/controller/controller.cpp
     core/riot/riot.cpp
     core/tia/tia.cpp
+    core/video/ntsc_palette.cpp
 )
 target_include_directories(RamboForgeCore PUBLIC core)
 target_link_libraries(RamboForgeCore PUBLIC Forge6502::Core)
